@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI FAQ Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <h1>AI FAQ Assistant</h1>
+          <p>Fast, clean, and reliable answers from your FAQ knowledge base.</p>
+        </div>
+        <a class="admin-link button-link" href="/admin">Admin Panel</a>
+      </header>
+
+      <section class="chat-card">
+        <section id="chat-window" class="chat-window"></section>
+
+        <form id="chat-form" class="chat-form">
+          <input id="message-input" type="text" placeholder="Ask your question..." required />
+          <button type="submit">Send</button>
+        </form>
+
+        <label class="toggle">
+          <input id="use-groq" type="checkbox" checked />
+          Improve response phrasing with Groq
+        </label>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+  </body>
+</html>

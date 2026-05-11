@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div>
+          <h1>FAQ Admin Panel</h1>
+          <p>Manage chatbot data and keep responses accurate.</p>
+        </div>
+        <a class="admin-link button-link" href="/">Back to Chat</a>
+      </header>
+
+      <section class="admin-card">
+        <h2>Add FAQ</h2>
+        <form id="add-faq-form">
+          <input id="question" type="text" placeholder="Question" required />
+          <textarea id="answer" placeholder="Answer" rows="3" required></textarea>
+          <button type="submit">Add FAQ</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2>Upload CSV</h2>
+        <p class="hint">Use two columns: question, answer</p>
+        <form id="upload-form">
+          <input id="csv-file" type="file" accept=".csv" required />
+          <button type="submit">Upload</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2>Current FAQs</h2>
+        <p class="hint">
+          This list is for your main FAQ dataset. College records are loaded from
+          <code>data/like_college.csv</code> and are not shown here.
+        </p>
+        <ul class="faq-list">
+          {% for faq in faqs %}
+          <li>
+            <div class="faq-content">
+              <strong>{{ faq.question }}</strong>
+              <p>{{ faq.answer }}</p>
+            </div>
+            <button class="danger" onclick="deleteFaq({{ loop.index0 }})">Delete</button>
+          </li>
+          {% else %}
+          <li>No FAQs yet.</li>
+          {% endfor %}
+        </ul>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  </body>
+</html>
